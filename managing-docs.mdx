@@ -1,0 +1,155 @@
+---
+title: Managing Documentation
+description: Learn how to create, edit, and collaborate on documentation within your space, including best practices for organization.
+---
+
+## Overview
+
+You manage all your Yann Blanchette Documentation content directly in this space. Create new pages, edit existing ones, collaborate with team members, and import external Markdown files. Follow these steps to organize your project docs efficiently using folders, tags, and version history.
+
+<Callout kind="tip">
+  Use the brand color `{`#3B82F6`}` for custom themes in your docs.
+</Callout>
+
+## Creating New Pages
+
+Start by creating pages for guides, APIs, or changelogs. Use the dashboard to add structured content with MDX components.
+
+<Steps>
+  <Step title="Navigate to Pages" icon="file-text">
+    Open the sidebar and select `Pages`. Click the `+ New Page` button.
+  </Step>
+  <Step title="Set Details" icon="edit-3">
+    Enter a title like `Getting Started`. Add a description and choose a folder.
+  </Step>
+  <Step title="Add Content" icon="code">
+    Write in Markdown or MDX. Use frontmatter for metadata:
+
+````markdown
+```yaml
+---
+title: Your Page Title
+description: Brief overview.
+---
+```
+````
+
+  </Step>
+  <Step title="Publish" icon="check-circle">
+    Preview changes, then click `Publish`. Share the generated URL.
+  </Step>
+</Steps>
+
+## Editing Pages
+
+Edit pages inline with real-time previews. Switch between visual and code editors based on your workflow.
+
+<Tabs>
+  <Tab title="Visual Editor" icon="edit">
+    Drag-and-drop components like `<Callout>` or `<Steps>`. Ideal for non-technical users.
+
+    <Image
+      src="https://example.com/visual-editor.png"
+      alt="Visual editor interface showing drag-and-drop components"
+      width="800"
+      height="500"
+    />
+  </Tab>
+  <Tab title="Code Editor" icon="code">
+    Edit raw MDX. Syntax highlighting supports JavaScript, YAML, and Mermaid.
+
+````mdx
+```javascript
+// Example component usage
+<CodeGroup tabs="React,Node">
+```jsx
+const App = () => <div>Hello World</div>;
+```
+```javascript
+console.log('Server running on port 3000');
+```
+</CodeGroup>
+```
+````
+  </Tab>
+</Tabs>
+
+## Collaboration Features
+
+Team up seamlessly with these tools. Assign roles and track changes.
+
+<Columns cols={3}>
+  <Card title="Version History" icon="git-branch" href="#">
+    View diffs and revert changes. Roll back to any commit.
+  </Card>
+  <Card title="Comments & @Mentions" icon="message-circle" href="#">
+    Add inline comments. Notify teammates with `@username`.
+  </Card>
+  <Card title="Permissions" icon="shield" href="#">
+    Set read/write access per folder. Invite collaborators via email.
+  </Card>
+</Columns>
+
+## Importing External Content
+
+Bring in Markdown from GitHub, Notion, or local files. Convert formats automatically.
+
+<CodeGroup tabs="GitHub,Local File,Notion">
+  <CodeTab>
+
+```bash
+# Clone repo and sync
+git clone https://github.com/yannblanchette/docs.git
+cd docs
+npm run import -- --source ./markdown
+```
+  </CodeTab>
+  <CodeTab>
+
+```yaml
+# config.yaml for batch import
+source: ./imported-docs/
+output: /api-guides/
+transform:
+  frontmatter: true
+```
+  </CodeTab>
+  <CodeTab>
+
+```bash
+# Notion export via CLI
+npx notion-to-mdx export --space-id your-space --output ./docs/
+```
+  </CodeTab>
+</CodeGroup>
+
+## Organization Best Practices
+
+Organize content hierarchically for easy navigation.
+
+| Strategy | Description | Example |
+|----------|-------------|---------|
+| Folders | Group by topic | `/guides/`, `/api/`, `/changelog/` |
+| Tags | Categorize cross-folder | `feature`, `bugfix`, `v1.0` |
+| Frontmatter | Add metadata | `tags: {["guide", "quickstart"]}` |
+
+<Expandable title="Advanced Folder Structure" default-open="false">
+
+Use this tree for large projects:
+
+````mermaid
+graph TD
+    A[Root] --> B[Guides]
+    A --> C[API]
+    A --> D[Changelog]
+    B --> E[Quickstart]
+    B --> F[Advanced]
+    C --> G[Endpoints]
+    C --> H[Auth]
+````
+
+</Expandable>
+
+<Callout kind="success">
+  Regularly review your structure. Aim for `<3` clicks to any page.
+</Callout>

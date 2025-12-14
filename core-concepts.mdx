@@ -1,0 +1,111 @@
+---
+title: Core Concepts
+description: Understand the fundamental building blocks of the documentation platform, including spaces, pages, and organization tools.
+---
+
+## Overview
+
+You manage your Yann Blanchette Documentation projects using core concepts like spaces, page hierarchies, and version control. Spaces organize your documentation into isolated environments. Pages form navigable structures within spaces. Version control tracks changes across your content.
+
+<Callout kind="info">
+  Start by creating a space to group related documentation pages.
+</Callout>
+
+<Columns cols={3}>
+  <Card title="Spaces" icon="database" href="/docs/spaces">
+    Isolated environments for projects.
+  </Card>
+  <Card title="Pages" icon="file-text" href="/docs/pages">
+    Building blocks with hierarchies.
+  </Card>
+  <Card title="Version Control" icon="git-branch" href="/docs/version-control">
+    Track and collaborate on changes.
+  </Card>
+</Columns>
+
+## Documentation Spaces
+
+Spaces act as containers for your documentation. You create a space for each project or team to keep content organized.
+
+<Steps>
+  <Step title="Create Space" icon="plus">
+    Navigate to the dashboard and select "New Space".
+  </Step>
+  <Step title="Configure" icon="settings">
+    Set name, description, and permissions.
+  </Step>
+  <Step title="Add Pages" icon="file-plus">
+    Start building your hierarchy.
+  </Step>
+</Steps>
+
+Each space supports unlimited pages and integrates with version control.
+
+## Page Hierarchies and Navigation
+
+You build page hierarchies using nested structures. The sidebar reflects your folder-like organization.
+
+```mermaid
+graph TD
+    A[Root Space] --> B[Introduction]
+    A --> C[Core Concepts]
+    C --> D[Spaces]
+    C --> E[Pages]
+    C --> F[Version Control]
+```
+
+| Hierarchy Level | Navigation Behavior |
+|-----------------|---------------------|
+| Root            | Top-level sidebar   |
+| Nested (1-3)    | Indented sub-items  |
+| Deep (>3)       | Collapsible menus   |
+
+<Tabs>
+  <Tab title="Sidebar" icon="sidebar">
+    Default navigation for all users.
+  </Tab>
+  <Tab title="Search" icon="search">
+    Find pages by keyword.
+  </Tab>
+  <Tab title="Breadcrumbs" icon="chevron-right">
+    Shows current path.
+  </Tab>
+</Tabs>
+
+## Version Control Basics
+
+Integrate Git to track changes. You commit pages like code files.
+
+<CodeGroup tabs="Git CLI,GitHub">
+  ```bash
+  git init yann-docs
+  cd yann-docs
+  git add docs/core-concepts.mdx
+  git commit -m "Add core concepts page"
+  git push origin main
+  ```
+  ```bash
+  # Clone existing repo
+  git clone https://github.com/yannblanchette/docs.git
+  cd docs
+  git pull origin main
+  git checkout -b feature/new-page
+  ```
+</CodeGroup>
+
+<Expandable title="Advanced Git Workflows" default-open="false">
+  Use branches for features:
+
+  ```bash
+  git checkout -b feature/spaces-ui
+  # Make changes
+  git commit -am "Update spaces UI"
+  git push origin feature/spaces-ui
+  git checkout main
+  git merge feature/spaces-ui
+  ```
+</Expandable>
+
+<Callout kind="tip">
+  Enable branch protection in space settings for safer collaboration.
+</Callout>

@@ -1,0 +1,89 @@
+---
+title: Welcome to Yann Blanchette Documentation
+description: An overview of the Yann Blanchette Documentation platform, its purpose, and how it helps users organize and manage project documentation efficiently.
+---
+
+## Platform Overview
+
+Yann Blanchette Documentation provides a centralized space for you to create, organize, and publish project documentation. You build knowledge bases with Markdown and MDX support, version control integration, and customizable themes using brand color `#3B82F6`. Access powerful search, analytics, and collaboration tools to streamline your workflow.
+
+<Columns cols={3}>
+  <Card title="Markdown & MDX" icon="edit-3" href="/docs/markdown">
+    Write in familiar Markdown syntax with full MDX component support for interactive docs.
+  </Card>
+  <Card title="Version Control" icon="git-branch" href="/docs/versioning">
+    Track changes with Git integration and maintain changelog history effortlessly.
+  </Card>
+  <Card title="Search & Analytics" icon="search" href="/docs/search">
+    Full-text search and usage analytics help you identify popular content.
+  </Card>
+</Columns>
+
+## Key Benefits
+
+You gain efficiency through intuitive organization. Categorize docs into projects, use tags for quick filtering, and embed live previews.
+
+<Tabs>
+  <Tab title="Developers" icon="code">
+    Integrate docs into your CI/CD pipeline for automated publishing.
+
+    <CodeGroup tabs="npm,yarn">
+```bash
+npm install yann-doc-cli --save-dev
+```
+```bash
+yarn add yann-doc-cli --dev
+```
+    </CodeGroup>
+  </Tab>
+  <Tab title="Teams" icon="users">
+    Collaborate with real-time editing and role-based permissions.
+  </Tab>
+  <Tab title="Marketers" icon="bar-chart-2">
+    Customize with your brand color `#3B82F6` and track engagement metrics.
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">
+  Start small: Create your first project to experience seamless navigation.
+</Callout>
+
+## Getting Oriented with the Interface
+
+Follow these steps to familiarize yourself with the dashboard.
+
+<Steps>
+  <Step title="Create a Project" icon="plus">
+    Click the `+ New Project` button in the top-right corner. Enter a name like `MyApp Docs` and select your brand color `#3B82F6`.
+  </Step>
+  <Step title="Add Documentation" icon="file-text">
+    Navigate to your project and use the editor to write in Markdown.
+
+````markdown
+# My First Page
+
+Welcome to your documentation!
+
+```javascript
+console.log("Hello, Yann Blanchette Documentation!");
+```
+````
+  </Step>
+  <Step title="Publish & Share" icon="share-2">
+    Hit `Publish` to generate a live URL. Share via the embed code or direct link.
+  </Step>
+</Steps>
+
+| Feature | Benefit | Example Use Case |
+|---------|---------|------------------|
+| MDX Components | Interactive elements | Steps, Tabs, Cards |
+| Custom Domains | Branded URLs | docs.yannblanchette.com |
+| Search | Instant results | Query across 1000+ pages |
+
+<Expandable title="Advanced Navigation Tips" default-open="false">
+
+Use keyboard shortcuts like <kbd>Ctrl</kbd>+<kbd>K</kbd> for global search. Customize sidebar menus via project settings for personalized workflows.
+
+</Expandable>
+
+This platform empowers you to manage documentation at scale, reducing onboarding time by up to `50%` for new team members.

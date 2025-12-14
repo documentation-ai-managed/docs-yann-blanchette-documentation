@@ -1,0 +1,150 @@
+---
+title: Configuration Options
+description: Customize your documentation space with branding, permissions, and advanced settings to fit your project's needs.
+---
+
+## Overview
+
+Configure your Yann Blanchette Documentation space to match your project's identity and requirements. Adjust branding elements like colors and logos, set user permissions for secure access, and integrate with external tools for enhanced workflows. These settings ensure your documentation remains organized and accessible.
+
+<Columns cols={3}>
+  <Card title="Branding" icon="palette" href="#branding">
+    Customize colors, logos, and themes.
+  </Card>
+  <Card title="Permissions" icon="shield" href="#permissions">
+    Control user access and roles.
+  </Card>
+  <Card title="Integrations" icon="plug" href="#integrations">
+    Connect with GitHub, Slack, and more.
+  </Card>
+</Columns>
+
+## Branding and Themes
+
+Tailor the visual appearance of your documentation site. Set your primary brand color to `#3B82F6` and upload custom logos for a professional look.
+
+<Callout kind="tip">
+  Preview changes in real-time as you update branding settings.
+</Callout>
+
+### Custom Theme Configuration
+
+Edit your `theme.json` file to apply custom styles.
+
+<CodeGroup tabs="JSON,YAML">
+```json
+{
+  "brandColor": "#3B82F6",
+  "logo": "/path/to/your-logo.svg",
+  "fontFamily": "Inter, sans-serif",
+  "theme": "light"
+}
+```
+
+```yaml
+brandColor: "#3B82F6"
+logo: /path/to/your-logo.svg
+fontFamily: "Inter, sans-serif"
+theme: light
+```
+</CodeGroup>
+
+<Steps>
+  <Step title="Update Config" icon="edit-3">
+    Open your `theme.json` file and modify the `brandColor` property.
+  </Step>
+  <Step title="Upload Assets" icon="upload">
+    Place logo files in the `public` directory.
+  </Step>
+  <Step title="Deploy Changes" icon="refresh-cw">
+    Save and redeploy your site to see updates.
+  </Step>
+</Steps>
+
+## User Permissions and Access Control
+
+Manage who can view, edit, or administer your documentation. Define roles to enforce granular control.
+
+| Role          | View | Edit | Admin | Invite Users |
+|---------------|------|------|-------|--------------|
+| Viewer        | ✅   | ❌   | ❌    | ❌           |
+| Editor        | ✅   | ✅   | ❌    | ❌           |
+| Administrator | ✅   | ✅   | ✅    | ✅           |
+
+### Setting Permissions
+
+<Tabs>
+  <Tab title="Team Members" icon="users">
+    Assign editor roles to collaborators.
+
+    ```javascript
+    // Example API call to add user
+    await fetch('/api/permissions/users', {
+      method: 'POST',
+      body: JSON.stringify({
+        email: 'user@example.com',
+        role: 'editor'
+      })
+    });
+    ```
+  </Tab>
+  <Tab title="Public Access" icon="globe">
+    Enable read-only access for external viewers.
+
+    <Callout kind="alert">
+      Public access exposes content to search engines.
+    </Callout>
+  </Tab>
+</Tabs>
+
+## Integrations with External Tools
+
+Connect your documentation to GitHub for version control, Slack for notifications, and analytics tools for insights.
+
+<Expandable title="Advanced Integration Settings" default-open="false">
+  Configure webhooks and API keys securely.
+
+  ```bash
+  # Set environment variables
+  export GITHUB_TOKEN="YOUR_GITHUB_TOKEN"
+  export SLACK_WEBHOOK_URL="https://hooks.slack.com/services/YOUR/SLACK/WEBHOOK"
+  ```
+</Expandable>
+
+### GitHub Sync Example
+
+<CodeGroup tabs="Sync Repository,Sync Branch">
+```javascript
+// Full repository sync
+import { syncRepo } from '@yannblanchette/docs-sdk';
+
+await syncRepo({
+  repo: 'yannblanchette/my-docs',
+  branch: 'main',
+  path: '/docs'
+});
+```
+
+```javascript
+// Specific branch sync
+await syncRepo({
+  repo: 'yannblanchette/my-docs',
+  branch: 'develop',
+  path: '/docs/dev'
+});
+```
+</CodeGroup>
+
+<Steps>
+  <Step title="Connect GitHub" icon="github">
+    Generate a personal access token with repo scope.
+  </Step>
+  <Step title="Configure Webhook" icon="zap">
+    Add `https://docs.yannblanchette.com/api/github-webhook` as endpoint.
+  </Step>
+  <Step title="Test Sync" icon="play">
+    Push a commit and verify automatic updates.
+  </Step>
+</Steps>
+
+These configurations make your documentation flexible and scalable. Review changes in a staging environment before production deployment.

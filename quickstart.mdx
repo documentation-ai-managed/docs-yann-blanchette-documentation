@@ -1,0 +1,139 @@
+---
+title: Quickstart Guide
+description: Get up and running with your documentation space in minutes, from initial setup to creating your first document.
+---
+
+## Overview
+
+Set up your Yann Blanchette Documentation space quickly. Follow these steps to create an account, configure your space, and publish your first page. You complete the process in under 5 minutes.
+
+<Callout kind="tip">
+  Bookmark your dashboard after login for quick access.
+</Callout>
+
+## Prerequisites
+
+Ensure you have:
+- A modern web browser like Chrome or Firefox
+- An email address for account verification
+- Optional: A custom domain for your documentation space
+
+## Create Your Account and Log In
+
+Begin by signing up on the Yann Blanchette Documentation platform.
+
+<Steps>
+  <Step title="Sign Up" icon="user-plus">
+    Visit `https://yannblanchette.com/docs` and click **Sign Up**.
+
+    Fill in your email and create a strong password.
+
+    Verify your email via the confirmation link sent to your inbox.
+  </Step>
+
+  <Step title="Log In" icon="log-in">
+    Return to the login page and enter your credentials.
+
+    Enable two-factor authentication for added security.
+  </Step>
+</Steps>
+
+<Tabs>
+  <Tab title="Email Login" icon="mail">
+    Use your verified email and password.
+  </Tab>
+
+  <Tab title="Social Login" icon="share-2">
+    Connect with Google or GitHub for faster access.
+  </Tab>
+</Tabs>
+
+## Set Up Your Documentation Space
+
+Configure your new space with a name and branding.
+
+<Steps>
+  <Step title="Create Space" icon="plus">
+    From the dashboard, select **New Space**.
+
+    Enter a name like `My Project Docs` and choose the brand color `#3B82F6`.
+  </Step>
+
+  <Step title="Customize Settings" icon="settings">
+    Upload a logo and set navigation options.
+
+    Enable features like search and analytics.
+  </Step>
+</Steps>
+
+<Callout kind="info">
+  Spaces support unlimited pages and custom domains. Upgrade for team collaboration.
+</Callout>
+
+## Create and Publish Your First Page
+
+Build your initial documentation page using MDX.
+
+<Steps>
+  <Step title="Add New Page" icon="file-plus">
+    Navigate to your space and click **New Page**.
+
+    Set the title to `Introduction` and slug to `intro`.
+  </Step>
+
+  <Step title="Add Content" icon="edit-3">
+    Use the editor to write markdown.
+
+    <CodeGroup tabs="Markdown,MDX">
+      ```markdown
+      # Welcome
+
+      This is your first page.
+
+      - List item one
+      - List item two
+      ```
+      ````mdx
+      ## Hello World
+
+      Start with this component:
+
+      <Callout kind="success">Page created!</Callout>
+      ````
+    </CodeGroup>
+  </Step>
+
+  <Step title="Preview and Publish" icon="eye">
+    Click **Preview** to check rendering.
+
+    Hit **Publish** to make it live.
+  </Step>
+</Steps>
+
+## Next Steps
+
+Explore more features once your space is live.
+
+<Columns cols={3}>
+  <Card title="Add Navigation" icon="menu" href="/docs/navigation">
+    Organize pages with sidebars and menus.
+  </Card>
+
+  <Card title="Team Invites" icon="users" href="/docs/collaboration">
+    Invite collaborators and set permissions.
+  </Card>
+
+  <Card title="Custom Domain" icon="globe" href="/docs/domains">
+    Connect your own domain in minutes.
+  </Card>
+</Columns>
+
+## Troubleshooting
+
+<Expandable title="Common Issues" default-open="false">
+  - **Login fails?** Check your email verification and reset password.
+  - **Page not publishing?** Ensure MDX syntax is valid—no unescaped `{` or `<` characters.
+  - **Slow loading?** Optimize images with `width` and `height` attributes.
+</Expandable>
+
+Your documentation space is now ready. Start documenting your projects today!

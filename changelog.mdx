@@ -1,0 +1,143 @@
+---
+title: Changelog
+description: Track updates and improvements to the Yann Blanchette Documentation platform, with details on new features and fixes.
+---
+
+## Recent Releases
+
+Stay informed about the latest enhancements to Yann Blanchette Documentation. You access release notes here to understand new capabilities, review breaking changes, and plan your updates effectively.
+
+<Callout kind="info">
+  Subscribe to our RSS feed or GitHub notifications to receive instant alerts on new releases.
+</Callout>
+
+## v2.0.0 - Major Platform Upgrade
+
+<Update label="2024-11-15" description="v2.0.0" tags={["breaking", "feature"]}>
+
+## New Features
+
+- Integrated AI-powered search that understands natural language queries across all documentation pages
+- Custom brand color support – set your theme with a single config value like `#3B82F6`
+- Real-time collaboration editing for team documentation workflows
+
+## Breaking Changes
+
+- Updated MDX parser to v3.0 – review your custom components for compatibility
+- Removed legacy `<LegacyComponent>` in favor of modern alternatives
+
+## Improvements
+
+- Performance boost: Page load times reduced by 40% through optimized asset bundling
+- Enhanced mobile responsiveness for better viewing on all devices
+
+## Bug Fixes
+
+- Fixed parsing errors with nested `{variables}` in prose content
+- Resolved sidebar navigation glitches on touch devices
+
+</Update>
+
+## v1.5.0 - Performance and Stability
+
+<Update label="2024-10-20" description="v1.5.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added `<Video>` and `<Iframe>` components for seamless media embeds
+- Introduced version pinning for documentation pages to lock specific releases
+
+## Improvements
+
+- Code highlighting now supports 20+ new languages including Rust and Go
+- Search indexing updated for faster full-text queries
+
+## Bug Fixes
+
+- Corrected line number display in `<CodeGroup>` tabs
+- Patched escape handling for `<` and `>` characters in tables
+
+</Update>
+
+## v1.0.0 - Initial Stable Release
+
+<Update label="2024-09-15" description="v1.0.0" tags={["feature"]}>
+
+## New Features
+
+- Core MDX components: `<Steps>`, `<Tabs>`, `<Columns>`, and `<Cards>` for rich layouts
+- Full YAML frontmatter support with automatic title and description extraction
+- Built-in parsing rules to prevent common syntax errors like unescaped `{braces}`
+
+## Improvements
+
+- Lucide icon library integration with 500+ icons like `book-open` and `zap`
+- Automatic component validation during build process
+
+</Update>
+
+## Stay Updated
+
+Follow these steps to keep your documentation aligned with the latest releases.
+
+<Steps>
+  <Step title="Check Version" icon="package">
+    Run the version check command:
+
+    <CodeGroup tabs="npm,yarn">
+    ```bash
+    npm run version-check
+    ```
+    ```bash
+    yarn version-check
+    ```
+    </CodeGroup>
+  </Step>
+  <Step title="Review Changes" icon="book-open">
+    Scan this changelog for breaking changes and migration guides.
+  </Step>
+  <Step title="Update Dependencies" icon="upload">
+    Update your packages:
+
+    ```bash
+    npm update @yannblanchette/docs
+    ```
+  </Step>
+  <Step title="Test Builds" icon="test-tube">
+    Run a full build and preview to verify compatibility.
+  </Step>
+</Steps>
+
+## Quick Navigation
+
+<Columns cols={3}>
+  <Card title="Getting Started" icon="rocket" href="/docs/getting-started">
+    Set up your documentation site in under 5 minutes.
+  </Card>
+  <Card title="Components Guide" icon="puzzle" href="/docs/components">
+    Explore all available MDX components with examples.
+  </Card>
+  <Card title="Customization" icon="palette" href="/docs/customization">
+    Tailor themes, colors, and layouts to your brand.
+  </Card>
+</Columns>
+
+<Expandable title="Migration Tips for v2.0.0" default-open="false">
+
+If you encounter parsing issues after upgrading:
+
+<Tabs>
+  <Tab title="Common Fix" icon="code">
+    Ensure all special characters like `{API_KEY}` or `<100ms` are wrapped in backticks.
+  </Tab>
+  <Tab title="Config Update" icon="settings">
+    Add your brand color:
+
+    ```javascript
+    // config.js
+    export const brandColor = '#3B82F6';
+    ```
+  </Tab>
+</Tabs>
+
+</Expandable>
